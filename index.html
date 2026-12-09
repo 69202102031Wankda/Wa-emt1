@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="th" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portfolio | นักศึกษาวิทยาลัยการสาธารณสุขสิรินธร จังหวัดขอนแก่น</title>
+    <!-- โหลด Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- โหลดฟอนต์ Prompt และ Inter จาก Google Fonts เพื่อความมินิมอลและอ่านง่าย -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Prompt:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <!-- โหลด Lucide Icons สำหรับไอคอนที่ดูสะอาดตา -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Prompt', 'Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        // โทนสีมินิมอล สบายตา เหมาะกับสายสุขภาพ (Teal & Slate)
+                        primary: '#0f766e', // Teal-700
+                        secondary: '#f0fdfa', // Teal-50
+                        surface: '#fafafa',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* ปรับแต่ง Scrollbar ให้ดูเรียบง่าย */
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #fafafa;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 3px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
+        }
+    </style>
+</head>
+<body class="bg-surface text-slate-800 antialiased selection:bg-teal-100 selection:text-teal-900">
+
+    <!-- แถบนำทาง (Navigation Bar) -->
+    <header class="fixed top-0 w-full bg-white/80 backdrop-blur-md border-b border-slate-100 z-50 transition-all">
+        <div class="max-w-4xl mx-auto px-6 h-16 flex items-center justify-between">
+            <a href="#" class="font-medium text-lg tracking-tight text-slate-900 flex items-center gap-2">
+                <span class="w-2.5 h-2.5 rounded-full bg-primary inline-block"></span>
+                <span>SCPHKK<span class="text-slate-400 font-light">.Portfolio</span></span>
+            </a>
+            
+            <!-- เมนูสำหรับหน้าจอใหญ่ -->
+            <nav class="hidden md:flex items-center gap-8 text-sm text-slate-600">
+                <a href="#about" class="hover:text-primary transition-colors">เกี่ยวกับฉัน</a>
+                <a href="#education" class="hover:text-primary transition-colors">การศึกษา</a>
+                <a href="#experience" class="hover:text-primary transition-colors">ประสบการณ์ & ฝึกงาน</a>
+                <a href="#skills" class="hover:text-primary transition-colors">ทักษะ</a>
+                <a href="#contact" class="px-4 py-2 rounded-full bg-slate-900 text-white hover:bg-primary transition-colors">ติดต่อ</a>
+            </nav>
+
+            <!-- ปุ่มเมนูสำหรับมือถือ -->
+            <button id="mobile-menu-btn" class="md:hidden p-2 text-slate-600 hover:text-slate-900 focus:outline-none" aria-label="เปิดเมนู">
+                <i data-lucide="menu" class="w-5 h-5"></i>
+            </button>
+        </div>
+
+        <!-- เมนู Dropdown สำหรับมือถือ -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-b border-slate-100 px-6 py-4 space-y-3 text-sm text-slate-600">
+            <a href="#about" class="block py-1 hover:text-primary">เกี่ยวกับฉัน</a>
+            <a href="#education" class="block py-1 hover:text-primary">การศึกษา</a>
+            <a href="#experience" class="block py-1 hover:text-primary">ประสบการณ์ & ฝึกงาน</a>
+            <a href="#skills" class="block py-1 hover:text-primary">ทักษะ</a>
+            <a href="#contact" class="block py-1 text-primary font-medium">ติดต่อ</a>
+        </div>
+    </header>
+
+    <!-- ส่วนหลัก (Main Content) -->
+    <main class="max-w-4xl mx-auto px-6 pt-32 pb-20 space-y-24">
+
+        <!-- 1. Hero Section: แนะนำตัวเบื้องต้น -->
+        <section id="about" class="flex flex-col-reverse md:flex-row items-center justify-between gap-12">
+            <div class="space-y-6 flex-1 text-center md:text-left">
+                <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-secondary text-primary text-xs font-medium border border-teal-100">
+                    <i data-lucide="heart-pulse" class="w-3.5 h-3.5"></i>
+                    <span>นักศึกษาสาธารณสุขศาสตร์</span>
+                </div>
+                
+                <div class="space-y-2">
+                    <h1 class="text-3xl sm:text-4xl md:text-5xl font-semibold tracking-tight text-slate-900 leading-tight">
+                        สวัสดีครับ/ค่ะ ฉันชื่อ <br>
+                        <span class="text-primary">[ชื่อ - นามสกุล ของคุณ]</span>
+                    </h1>
+                    <p class="text-base sm:text-lg text-slate-500 font-light">
+                        นักศึกษาหลักสูตร [ระบุสาขาวิชา เช่น สาธารณสุขศาสตรบัณฑิต / ทันตสาธารณสุข] <br class="hidden sm:inline">
+                        วิทยาลัยการสาธารณสุขสิรินธร จังหวัดขอนแก่น
+                    </p>
+                </div>
+
+                <p class="text-sm sm:text-base text-slate-600 leading-relaxed max-w-xl mx-auto md:mx-0 font-light">
+                    [ใส่คำแนะนำตัวสั้นๆ จากไฟล์ประวัติของคุณ เช่น มีความมุ่งมั่นในการส่งเสริมสุขภาพและป้องกันโรคในชุมชน พร้อมนำความรู้ทางวิชาการและเทคโนโลยีมาประยุกต์ใช้เพื่อยกระดับคุณภาพชีวิตของประชาชน]
+                </p>
+
+                <div class="pt-2 flex flex-wrap items-center justify-center md:justify-start gap-4">
+                    <a href="#contact" class="px-6 py-2.5 rounded-full bg-primary text-white text-sm font-medium hover:bg-teal-800 transition-all shadow-sm">
+                        ติดต่อพูดคุย
+                    </a>
+                    <a href="#experience" class="px-6 py-2.5 rounded-full bg-white text-slate-700 text-sm font-medium border border-slate-200 hover:border-slate-300 hover:bg-slate-50 transition-all">
+                        ดูผลงานและฝึกประสบการณ์
+                    </a>
+                </div>
+            </div>
+
+            <!-- รูปโปรไฟล์ -->
+            <div class="relative shrink-0">
+                <div class="w-48 h-48 sm:w-56 sm:h-56 rounded-full overflow-hidden border-4 border-white shadow-lg bg-slate-100">
+                    <!-- เปลี่ยน src เป็นลิงก์รูปภาพของคุณ หรืออัปโหลดไฟล์ชื่อ profile.jpg ไว้ในโฟลเดอร์เดียวกัน -->
+                    <img 
+                        src="https://placehold.co/400x400/f0fdfa/0f766e?text=Your+Photo" 
+                        alt="รูปโปรไฟล์นักศึกษา" 
+                        class="w-full h-full object-cover"
+                        onerror="this.src='https://placehold.co/400x400/f1f5f9/64748b?text=Profile'"
+                    >
+                </div>
+                <!-- ป้ายสัญลักษณ์สถาบันเล็กๆ -->
+                <div class="absolute -bottom-2 right-2 bg-white px-3 py-1.5 rounded-full shadow-md border border-slate-100 flex items-center gap-1.5 text-xs font-medium text-slate-700">
+                    <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+                    <span>SCPH Khon Kaen</span>
+                </div>
+            </div>
+        </section>
+
+        <hr class="border-slate-200/60">
+
+        <!-- 2. Education Section: ประวัติการศึกษา -->
+        <section id="education" class="space-y-8">
+            <div class="space-y-1">
+                <h2 class="text-2xl font-semibold text-slate-900 tracking-tight">ประวัติการศึกษา</h2>
+                <p class="text-sm text-slate-500 font-light">เส้นทางการเรียนรู้และพื้นฐานทางวิชาการ</p>
+            </div>
+
+            <div class="space-y-6">
+                <!-- รายการที่ 1: ระดับอุดมศึกษา -->
+                <div class="group relative bg-white p-6 rounded-2xl border border-slate-100 shadow-sm hover:shadow-md transition-all">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-2">
+                        <h3 class="text-lg font-medium text-slate-900 group-hover:text-primary transition-colors">
+                            วิทยาลัยการสาธารณสุขสิรินธร จังหวัดขอนแก่น
+                        </h3>
+                        <span class="inline-block px-3 py-1 rounded-full bg-slate-100 text-slate-600 text-xs font-medium w-fit">
+                            พ.ศ. 256X - ปัจจุบัน
+                        </span>
+                    </div>
+                    <p class="text-sm text-primary font-medium mb-2">
+                        หลักสูตร [ระบุชื่อหลักสูตร เช่น สาธารณสุขศาสตรบัณฑิต (สาขาวิชาสาธารณสุขชุมชน)]
+                    </p>
+                    <p class="text-sm text-slate-600 font-light">
+                        เกรดเฉลี่ยสะสม (GPAX): <span class="font-medium text-slate-800">[X.XX]</span> • คณะสาธารณสุขศาสตร์และสหเวชศาสตร์ สถาบันพระบรมราชชนก
+                    </p>
+                </div>
+
+                <!-- รายการที่ 2: ระดับมัธยมศึกษา -->
+                <div class="group relative bg-white p-6 rounded-2xl border border-slate-100 shadow-sm hover:shadow-md transition-all">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-2">
+                        <h3 class="text-lg font-medium text-slate-900 group-hover:text-primary transition-colors">
+                            [ชื่อโรงเรียนมัธยมศึกษาของคุณ]
+                        </h3>
+                        <span class="inline-block px-3 py-1 rounded-full bg-slate-100 text-slate-600 text-xs font-medium w-fit">
+                            พ.ศ. 256X - 256X
+                        </span>
+                    </div>
+                    <p class="text-sm text-slate-600 font-light">
+                        แผนการเรียน [เช่น วิทยาศาสตร์ - คณิตศาสตร์] • เกรดเฉลี่ยสะสม: [X.XX]
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. Experience & Clinical Practice: ประสบการณ์ฝึกปฏิบัติงานและกิจกรรม -->
+        <section id="experience" class="space-y-8">
+            <div class="space-y-1">
+                <h2 class="text-2xl font-semibold text-slate-900 tracking-tight">ประสบการณ์ฝึกปฏิบัติงาน & กิจกรรม</h2>
+                <p class="text-sm text-slate-500 font-light">การลงพื้นที่จริง โครงการส่งเสริมสุขภาพ และกิจกรรมนักศึกษา</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <!-- การ์ดผลงาน 1 -->
+                <div class="bg-white p-6 rounded-2xl border border-slate-100 shadow-sm flex flex-col justify-between space-y-4">
+                    <div class="space-y-3">
+                        <div class="w-10 h-10 rounded-xl bg-secondary text-primary flex items-center justify-center">
+                            <i data-lucide="stethoscope" class="w-5 h-5"></i>
+                        </div>
+                        <div class="space-y-1">
+                            <span class="text-xs text-slate-400">[ช่วงเวลา เช่น ภาคเรียนที่ 2/2568]</span>
+                            <h3 class="text-base font-medium text-slate-900">ฝึกปฏิบัติงานวิชาชีพ ณ รพ.สต. [ชื่อสถานที่]</h3>
+                        </div>
+                        <p class="text-sm text-slate-600 font-light leading-relaxed">
+                            [อธิบายหน้าที่ เช่น คัดกรองความเสี่ยงโรคไม่ติดต่อเรื้อรัง (NCDs) เยี่ยมบ้านผู้ป่วยติดเตียง วางแผนและจัดโครงการให้ความรู้ด้านสุขภาพแก่คนในชุมชน]
+                        </p>
+                    </div>
+                    <div class="flex flex-wrap gap-2 pt-2">
+                        <span class="text-xs px-2.5 py-1 rounded-md bg-slate-50 text-slate-600 border border-slate-100">เวชศาสตร์ชุมชน</span>
+                        <span class="text-xs px-2.5 py-1 rounded-md bg-slate-50 text-slate-600 border border-slate-100">คัดกรองสุขภาพ</span>
+                    </div>
+                </div>
+
+                <!-- การ์ดผลงาน 2 -->
+                <div class="bg-white p-6 rounded-2xl border border-slate-100 shadow-sm flex flex-col justify-between space-y-4">
+                    <div class="space-y-3">
+                        <div class="w-10 h-10 rounded-xl bg-secondary text-primary flex items-center justify-center">
+                            <i data-lucide="users" class="w-5 h-5"></i>
+                        </div>
+                        <div class="space-y-1">
+                            <span class="text-xs text-slate-400">[ช่วงเวลา เช่น ปีการศึกษา 2567]</span>
+                            <h3 class="text-base font-medium text-slate-900">[ชื่อโครงการวิจัย / โครงการส่งเสริมสุขภาพ]</h3>
+                        </div>
+                        <p class="text-sm text-slate-600 font-light leading-relaxed">
+                            [อธิบายรายละเอียด เช่น หัวหน้าโครงการรณรงค์ป้องกันโรคไข้เลือดออกในโรงเรียน หรือ งานวิจัยเรื่องพฤติกรรมการดูแลสุขภาพของผู้สูงอายุ]
+                        </p>
+                    </div>
+                    <div class="flex flex-wrap gap-2 pt-2">
+                        <span class="text-xs px-2.5 py-1 rounded-md bg-slate-50 text-slate-600 border border-slate-100">การจัดการโครงการ</span>
+                        <span class="text-xs px-2.5 py-1 rounded-md bg-slate-50 text-slate-600 border border-slate-100">สุขศึกษา</span>
+                    </div>
+                </div>
+
+                <!-- การ์ดผลงาน 3 -->
+                <div class="bg-white p-6 rounded-2xl border border-slate-100 shadow-sm flex flex-col justify-between space-y-4">
+                    <div class="space-y-3">
+                        <div class="w-10 h-10 rounded-xl bg-secondary text-primary flex items-center justify-center">
+                            <i data-lucide="award" class="w-5 h-5"></i>
+                        </div>
+                        <div class="space-y-1">
+                            <span class="text-xs text-slate-400">[ช่วงเวลา เช่น ปีการศึกษา 2567]</span>
+                            <h3 class="text-base font-medium text-slate-900">[ตำแหน่งในสโมสรนักศึกษา / ชมรม]</h3>
+                        </div>
+                        <p class="text-sm text-slate-600 font-light leading-relaxed">
+                            [อธิบายบทบาท เช่น คณะกรรมการสโมสรนักศึกษา วิทยาลัยการสาธารณสุขสิรินธร จังหวัดขอนแก่น รับผิดชอบฝ่ายวิชาการและจิตอาสา]
+                        </p>
+                    </div>
+                    <div class="flex flex-wrap gap-2 pt-2">
+                        <span class="text-xs px-2.5 py-1 rounded-md bg-slate-50 text-slate-600 border border-slate-100">ภาวะผู้นำ</span>
+                        <span class="text-xs px-2.5 py-1 rounded-md bg-slate-50 text-slate-600 border border-slate-100">จิตอาสา</span>
+                    </div>
+                </div>
+
+                <!-- การ์ดผลงาน 4 -->
+                <div class="bg-white p-6 rounded-2xl border border-slate-100 shadow-sm flex flex-col justify-between space-y-4">
+                    <div class="space-y-3">
+                        <div class="w-10 h-10 rounded-xl bg-secondary text-primary flex items-center justify-center">
+                            <i data-lucide="file-spreadsheet" class="w-5 h-5"></i>
+                        </div>
+                        <div class="space-y-1">
+                            <span class="text-xs text-slate-400">[ช่วงเวลา]</span>
+                            <h3 class="text-base font-medium text-slate-900">[ผลงานหรือรางวัลอื่นๆ ที่ได้รับ]</h3>
+                        </div>
+                        <p class="text-sm text-slate-600 font-light leading-relaxed">
+                            [รายละเอียดเพิ่มเติมจากไฟล์ประวัติของคุณ สามารถเพิ่มหรือลบการ์ดส่วนนี้ได้ตามต้องการ]
+                        </p>
+                    </div>
+                    <div class="flex flex-wrap gap-2 pt-2">
+                        <span class="text-xs px-2.5 py-1 rounded-md bg-slate-50 text-slate-600 border border-slate-100">ทักษะวิชาชีพ</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. Skills Section: ทักษะและความสามารถ -->
+        <section id="skills" class="space-y-8">
+            <div class="space-y-1">
+                <h2 class="text-2xl font-semibold text-slate-900 tracking-tight">ทักษะและความสามารถ</h2>
+                <p class="text-sm text-slate-500 font-light">ความเชี่ยวชาญด้านสาธารณสุขและเครื่องมือสนับสนุนการทำงาน</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <!-- ทักษะวิชาชีพสาธารณสุข -->
+                <div class="bg-white p-6 rounded-2xl border border-slate-100 shadow-sm space-y-4">
+                    <h3 class="text-base font-medium text-slate-900 flex items-center gap-2">
+                        <i data-lucide="activity" class="w-4 h-4 text-primary"></i>
+                        <span>ทักษะด้านสาธารณสุข (Core Competencies)</span>
+                    </h3>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="px-3 py-1.5 rounded-full bg-secondary text-primary text-xs font-medium">การตรวจประเมินสุขภาพเบื้องต้น</span>
+                        <span class="px-3 py-1.5 rounded-full bg-secondary text-primary text-xs font-medium">การวางแผนโครงการสุขภาพ</span>
+                        <span class="px-3 py-1.5 rounded-full bg-secondary text-primary text-xs font-medium">ระบาดวิทยาและการควบคุมโรค</span>
+                        <span class="px-3 py-1.5 rounded-full bg-secondary text-primary text-xs font-medium">การสื่อสารสุขศึกษา</span>
+                        <span class="px-3 py-1.5 rounded-full bg-secondary text-primary text-xs font-medium">การปฐมพยาบาลเบื้องต้น (CPR)</span>
+                        <span class="px-3 py-1.5 rounded-full bg-secondary text-primary text-xs font-medium">การวินิจฉัยชุมชน</span>
+                    </div>
+                </div>
+
+                <!-- ทักษะดิจิทัลและทั่วไป -->
+                <div class="bg-white p-6 rounded-2xl border border-slate-100 shadow-sm space-y-4">
+                    <h3 class="text-base font-medium text-slate-900 flex items-center gap-2">
+                        <i data-lucide="laptop" class="w-4 h-4 text-primary"></i>
+                        <span>ทักษะดิจิทัลและการทำงาน (Digital & Soft Skills)</span>
+                    </h3>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="px-3 py-1.5 rounded-full bg-slate-100 text-slate-700 text-xs font-medium">ระบบฐานข้อมูลสุขภาพ (JHCIS / HOSxP)</span>
+                        <span class="px-3 py-1.5 rounded-full bg-slate-100 text-slate-700 text-xs font-medium">การวิเคราะห์ข้อมูล (SPSS / Excel)</span>
+                        <span class="px-3 py-1.5 rounded-full bg-slate-100 text-slate-700 text-xs font-medium">การออกแบบสื่อสุขศึกษา (Canva)</span>
+                        <span class="px-3 py-1.5 rounded-full bg-slate-100 text-slate-700 text-xs font-medium">Microsoft Office / Google Workspace</span>
+                        <span class="px-3 py-1.5 rounded-full bg-slate-100 text-slate-700 text-xs font-medium">การทำงานเป็นทีมสหวิชาชีพ</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 5. Contact Section: ช่องทางการติดต่อ -->
+        <section id="contact" class="bg-white p-8 sm:p-10 rounded-3xl border border-slate-100 shadow-sm text-center space-y-6">
+            <div class="space-y-2 max-w-lg mx-auto">
+                <h2 class="text-2xl font-semibold text-slate-900 tracking-tight">ช่องทางการติดต่อ</h2>
+                <p class="text-sm text-slate-500 font-light">
+                    ยินดีรับฟังโอกาสในการฝึกประสบการณ์ การร่วมงาน หรือแลกเปลี่ยนความรู้ด้านสาธารณสุข
+                </p>
+            </div>
+
+            <div class="flex flex-wrap items-center justify-center gap-4">
+                <!-- ปุ่มคัดลอกอีเมล -->
+                <button onclick="copyEmail()" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-slate-900 text-white text-sm font-medium hover:bg-primary transition-colors cursor-pointer">
+                    <i data-lucide="mail" class="w-4 h-4"></i>
+                    <span id="email-text">your.email@scphkk.ac.th</span>
+                    <i data-lucide="copy" class="w-3.5 h-3.5 text-slate-400"></i>
+                </button>
+
+                <!-- ลิงก์โทรศัพท์ -->
+                <a href="tel:0800000000" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-slate-50 text-slate-700 text-sm font-medium border border-slate-200 hover:bg-slate-100 transition-colors">
+                    <i data-lucide="phone" class="w-4 h-4 text-primary"></i>
+                    <span>08X-XXX-XXXX</span>
+                </a>
+
+                <!-- ลิงก์โซเชียลมีเดีย (ปรับเปลี่ยนได้) -->
+                <a href="https://line.me" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-slate-50 text-slate-700 text-sm font-medium border border-slate-200 hover:bg-slate-100 transition-colors">
+                    <i data-lucide="message-circle" class="w-4 h-4 text-emerald-600"></i>
+                    <span>Line ID: [ไอดีไลน์]</span>
+                </a>
+            </div>
+
+            <!-- กล่องแจ้งเตือนเมื่อคัดลอกอีเมลสำเร็จ (แทนการใช้ alert) -->
+            <div id="copy-toast" class="hidden inline-flex items-center gap-2 px-4 py-2 rounded-full bg-emerald-50 text-emerald-700 text-xs font-medium border border-emerald-200 transition-opacity">
+                <i data-lucide="check-circle-2" class="w-4 h-4"></i>
+                <span>คัดลอกอีเมลเรียบร้อยแล้ว!</span>
+            </div>
+
+            <div class="pt-4 text-xs text-slate-400 flex items-center justify-center gap-1.5">
+                <i data-lucide="map-pin" class="w-3.5 h-3.5"></i>
+                <span>อำเภอเมืองขอนแก่น จังหวัดขอนแก่น 40000</span>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ส่วนท้ายเว็บไซต์ (Footer) -->
+    <footer class="border-t border-slate-200/60 py-8 text-center text-xs text-slate-400">
+        <div class="max-w-4xl mx-auto px-6 flex flex-col sm:flex-row items-center justify-between gap-4">
+            <p>© 2026 [ชื่อ - นามสกุล ของคุณ]. สงวนลิขสิทธิ์.</p>
+            <p>นักศึกษาวิทยาลัยการสาธารณสุขสิรินธร จังหวัดขอนแก่น</p>
+        </div>
+    </footer>
+
+    <!-- สคริปต์การทำงานเบื้องต้น -->
+    <script>
+        // เรียกใช้งาน Lucide Icons
+        lucide.createIcons();
+
+        // เปิด-ปิด เมนูบนมือถือ
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // ปิดเมนูมือถือเมื่อคลิกลิงก์
+        mobileMenu.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+            });
+        });
+
+        // ฟังก์ชันคัดลอกอีเมลลง Clipboard
+        function copyEmail() {
+            const emailText = document.getElementById('email-text').innerText;
+            const tempInput = document.createElement('input');
+            tempInput.value = emailText;
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            document.execCommand('copy');
+            document.body.removeChild(tempInput);
+
+            // แสดงข้อความแจ้งเตือน
+            const toast = document.getElementById('copy-toast');
+            toast.classList.remove('hidden');
+            setTimeout(() => {
+                toast.classList.add('hidden');
+            }, 3000);
+        }
+    </script>
+</body>
+</html>
